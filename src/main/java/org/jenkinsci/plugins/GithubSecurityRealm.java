@@ -49,6 +49,7 @@ import org.acegisecurity.Authentication;
 import org.acegisecurity.AuthenticationException;
 import org.acegisecurity.AuthenticationManager;
 import org.acegisecurity.BadCredentialsException;
+import org.acegisecurity.GrantedAuthority;
 import org.acegisecurity.context.SecurityContextHolder;
 import org.acegisecurity.providers.UsernamePasswordAuthenticationToken;
 import org.acegisecurity.userdetails.UserDetails;
@@ -73,6 +74,7 @@ import org.kohsuke.github.GHMyself;
 import org.kohsuke.github.GHOrganization;
 import org.kohsuke.github.GHTeam;
 import org.kohsuke.stapler.DataBoundConstructor;
+import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.Header;
 import org.kohsuke.stapler.HttpRedirect;
 import org.kohsuke.stapler.HttpResponse;
@@ -88,11 +90,13 @@ import java.net.Proxy;
 import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import edu.umd.cs.findbugs.annotations.Nullable;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 /**
@@ -115,6 +119,7 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
     private Secret clientSecret;
     private String oauthScopes;
     private String[] myScopes;
+    private String allowedGroup;
 
     /**
      * @param githubWebUri The URI to the root of the web UI for GitHub or GitHub Enterprise,
@@ -245,6 +250,12 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
             writer.setValue(realm.getOauthScopes());
             writer.endNode();
 
+            if (realm.getAllowedGroup() != null) {
+                writer.startNode("allowedGroup");
+                writer.setValue(realm.getAllowedGroup());
+                writer.endNode();
+            }
+
         }
 
         public Object unmarshal(HierarchicalStreamReader reader,
@@ -290,6 +301,8 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
                 realm.setGithubApiUri(value);
             } else if (node.equalsIgnoreCase("oauthscopes")) {
                 realm.setOauthScopes(value);
+            } else if (node.equalsIgnoreCase("allowedgroup")) {
+                realm.setAllowedGroup(value);
             } else {
                 throw new ConversionException("Invalid node value = " + node);
             }
@@ -332,6 +345,41 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
      */
     public String getOauthScopes() {
         return oauthScopes;
+    }
+
+    /**
+     * @param allowedGroup The GitHub organization ({@code org}) or team ({@code org*team}) whose
+     *                     members are the only ones allowed to log in. Empty means any GitHub user
+     *                     can log in.
+     */
+    @DataBoundSetter
+    public void setAllowedGroup(String allowedGroup) {
+        this.allowedGroup = Util.fixEmptyAndTrim(allowedGroup);
+    }
+
+    /**
+     * @return the organization/team allowed to log in, or {@code null} if unrestricted
+     */
+    public String getAllowedGroup() {
+        return allowedGroup;
+    }
+
+    /**
+     * Checks whether the authenticated GitHub user belongs to the {@link #getAllowedGroup() allowed group}.
+     * Matching is case-insensitive, as GitHub organization and team names are.
+     * @param auth the authentication built from the user's GitHub token
+     * @return true if no restriction is configured or the user is a member of the allowed organization or team
+     */
+    boolean isAllowedToAuthenticate(@NonNull Authentication auth) {
+        if (allowedGroup == null || allowedGroup.isEmpty()) {
+            return true;
+        }
+        for (GrantedAuthority authority : auth.getAuthorities()) {
+            if (allowedGroup.equalsIgnoreCase(authority.getAuthority())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public HttpResponse doCommenceLogin(StaplerRequest request, @QueryParameter String from, @Header("Referer") final String referer)
@@ -404,9 +452,17 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
 
             HttpSession session = request.getSession(false);
             if(session != null){
-                // avoid session fixation
+                // avoid session fixation, and drop any previous login
                 session.invalidate();
             }
+
+            if (!isAllowedToAuthenticate(auth)) {
+                LOGGER.info("doFinishLogin: GitHub user " + auth.getPrincipal()
+                        + " is not a member of the allowed organization or team: " + allowedGroup);
+                return HttpResponses.errorWithoutStack(HttpServletResponse.SC_FORBIDDEN,
+                        "Your GitHub account is not a member of the organization or team allowed to log into Jenkins.");
+            }
+
             request.getSession(true);
 
             SecurityContextHolder.getContext().setAuthentication(auth);
@@ -556,6 +612,10 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
                     try {
                         UsernamePasswordAuthenticationToken token = (UsernamePasswordAuthenticationToken) authentication;
                         GithubAuthenticationToken github = new GithubAuthenticationToken(token.getCredentials().toString(), getGithubApiUri());
+                        if (!isAllowedToAuthenticate(github)) {
+                            throw new BadCredentialsException("GitHub user " + github.getPrincipal()
+                                    + " is not a member of the allowed organization or team");
+                        }
                         SecurityContextHolder.getContext().setAuthentication(github);
 
                         User user = User.getById(token.getName(), false);
@@ -580,6 +640,10 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
         try {
             GithubAuthenticationToken github = new GithubAuthenticationToken(password, getGithubApiUri());
             if(username.equals(github.getPrincipal())) {
+                if (!isAllowedToAuthenticate(github)) {
+                    throw new BadCredentialsException("GitHub user " + username
+                            + " is not a member of the allowed organization or team");
+                }
                 SecurityContextHolder.getContext().setAuthentication(github);
                 return github.getUserDetails(username);
             }
@@ -728,7 +792,8 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
                 this.getGithubApiUri().equals(obj.getGithubApiUri()) &&
                 this.getClientID().equals(obj.getClientID()) &&
                 this.getClientSecret().equals(obj.getClientSecret()) &&
-                this.getOauthScopes().equals(obj.getOauthScopes());
+                this.getOauthScopes().equals(obj.getOauthScopes()) &&
+                Objects.equals(this.getAllowedGroup(), obj.getAllowedGroup());
         } else {
             return false;
         }
@@ -742,6 +807,7 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
                 .append(this.getClientID())
                 .append(this.getClientSecret())
                 .append(this.getOauthScopes())
+                .append(this.getAllowedGroup())
                 .toHashCode();
     }
 
