@@ -1,0 +1,10 @@
+<div>
+A GitHub organization (<code>org</code>) or team (<code>org*team-slug</code>).
+Only GitHub users that are members of it can log into Jenkins; anyone else is rejected
+before a Jenkins session or user is created. Names are matched case-insensitively.
+Leave empty to allow any GitHub user to log in.
+<p>
+Membership is read from GitHub at login, so the OAuth scopes must include <code>read:org</code>
+(or <code>admin:org</code>, <code>user</code>, <code>repo</code>), and organizations that restrict
+third-party application access must approve the OAuth application. Otherwise no user can log in.
+</div>
