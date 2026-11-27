@@ -23,5 +23,9 @@
         <f:entry title="OAuth Scope(s)" field="oauthScopes" help="/plugin/github-oauth/help/realm/oauth-scopes-help.html">
             <f:textbox default="${descriptor.getDefaultOauthScopes()}" />
         </f:entry>
+
+        <f:entry title="Allowed organizations/teams" field="allowedGroups" help="/plugin/github-oauth/help/realm/allowed-groups-help.html">
+            <f:textbox />
+        </f:entry>
     </f:section>
 </j:jelly>

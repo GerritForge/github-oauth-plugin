@@ -24,12 +24,14 @@ THE SOFTWARE.
 
 package org.jenkinsci.plugins;
 
+import jenkins.model.Jenkins;
 import org.jenkinsci.plugins.GithubSecurityRealm.DescriptorImpl;
 import org.junit.ClassRule;
 import org.junit.Test;
 import org.jvnet.hudson.test.JenkinsRule;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
@@ -85,5 +87,42 @@ public class GithubSecurityRealmTest {
     public void testDescriptorImplGetDefaultOauthScopes() {
         DescriptorImpl descriptor = new DescriptorImpl();
         assertEquals("read:org,user:email,repo", descriptor.getDefaultOauthScopes());
+    }
+
+    @Test
+    public void testAllowedGroupsSurvivesConfigPersistence() {
+        GithubSecurityRealm realm = new GithubSecurityRealm("https://github.com", "https://api.github.com", "someid", "somesecret", "read:org");
+        realm.setAllowedGroups("GerritCodeReview*maintainers");
+
+        GithubSecurityRealm loaded = (GithubSecurityRealm) Jenkins.XSTREAM2.fromXML(Jenkins.XSTREAM2.toXML(realm));
+
+        assertEquals("GerritCodeReview*maintainers", loaded.getAllowedGroups());
+        assertEquals(realm, loaded);
+    }
+
+    @Test
+    public void testConfigWithoutAllowedGroupsLoadsUnrestricted() {
+        String xml = "<org.jenkinsci.plugins.GithubSecurityRealm>"
+                + "<githubWebUri>https://github.com</githubWebUri>"
+                + "<githubApiUri>https://api.github.com</githubApiUri>"
+                + "<clientID>someid</clientID>"
+                + "<clientSecret>somesecret</clientSecret>"
+                + "<oauthScopes>read:org</oauthScopes>"
+                + "</org.jenkinsci.plugins.GithubSecurityRealm>";
+
+        GithubSecurityRealm loaded = (GithubSecurityRealm) Jenkins.XSTREAM2.fromXML(xml);
+
+        assertNull(loaded.getAllowedGroups());
+    }
+
+    @Test
+    public void testAllowedGroupsSurvivesSecurityConfigurationRoundtrip() throws Exception {
+        GithubSecurityRealm realm = new GithubSecurityRealm("https://github.com", "https://api.github.com", "someid", "somesecret", "read:org");
+        realm.setAllowedGroups("GerritCodeReview*maintainers");
+        rule.jenkins.setSecurityRealm(realm);
+
+        rule.submit(rule.createWebClient().goTo("configureSecurity").getFormByName("config"));
+
+        assertEquals("GerritCodeReview*maintainers", ((GithubSecurityRealm) rule.jenkins.getSecurityRealm()).getAllowedGroups());
     }
 }

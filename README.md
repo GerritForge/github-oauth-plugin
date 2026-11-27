@@ -46,7 +46,8 @@ realm to authenticate Jenkins users via GitHub OAuth.
 1.  In the Global Security configuration choose the Security Realm to be
     **GitHub Authentication Plugin**.
 2.  The settings to configure are: GitHub Web URI, GitHub API URI,
-    Client ID, Client Secret, and OAuth Scope(s).
+    Client ID, Client Secret, OAuth Scope(s), and optionally Allowed
+    organizations/teams.
 3.  If you're using GitHub Enterprise then the API URI is
     <https://ghe.example.com/api/v3>.
 
@@ -60,6 +61,15 @@ realm to authenticate Jenkins users via GitHub OAuth.
     and authorization functions in the plugin. If only authentication is
     being used then the scope can be further limited to `(no scope)` or
     `user:email`.
+
+5.  To let only some GitHub users log in at all, set **Allowed
+    organizations/teams** to a comma separated list of `organization`
+    and/or `organization*team` entries (e.g.
+    `GerritCodeReview*maintainers`). Users that are not a member of any
+    of them are rejected at login, including logins with a GitHub
+    personal access token, and no Jenkins session or user is created for
+    them. Leave it empty to accept any GitHub user. Membership is read
+    from GitHub, so this needs the `read:org` scope.
 
 In the plugin configuration pages each field has a little
 (❓) next to it. Click on it for help about the setting.
