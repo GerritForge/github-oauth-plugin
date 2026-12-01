@@ -377,13 +377,7 @@ public class GithubSecurityRealm extends AbstractPasswordBasedSecurityRealm impl
         }
         Set<String> allowed = new HashSet<>();
         for (String group : allowedGroups.split(",")) {
-            String trimmed = group.trim();
-            if (!trimmed.isEmpty()) {
-                allowed.add(trimmed.toLowerCase(Locale.ROOT));
-            }
-        }
-        if (allowed.isEmpty()) {
-            return true;
+            allowed.add(group.toLowerCase(Locale.ROOT));
         }
         for (GrantedAuthority authority : auth.getAuthorities()) {
             if (allowed.contains(authority.getAuthority().toLowerCase(Locale.ROOT))) {
