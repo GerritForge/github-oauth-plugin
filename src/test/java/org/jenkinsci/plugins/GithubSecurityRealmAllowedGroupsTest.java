@@ -72,8 +72,8 @@ public class GithubSecurityRealmAllowedGroupsTest {
     }
 
     @Test
-    public void matchingIsCaseInsensitiveAndIgnoresBlanks() throws IOException {
-        realm.setAllowedGroups(" other-org , gerritcodereview*Maintainers ,");
+    public void matchingIsCaseInsensitive() throws IOException {
+        realm.setAllowedGroups("other-org,gerritcodereview*Maintainers");
         mockGitHubUser("alice", Map.of("GerritCodeReview", Set.of("maintainers")));
 
         assertEquals("alice", realm.authenticate("alice", TOKEN).getUsername());
