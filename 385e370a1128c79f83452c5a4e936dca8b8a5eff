@@ -22,6 +22,138 @@
       },
       "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ce708c_8c108a37",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T21:24:26Z",
+      "side": 1,
+      "message": "```suggestion\n            } else if (node.equalsIgnoreCase(\"allowedgroup\")) {\n```",
+      "range": {
+        "startLine": 305,
+        "startChar": 46,
+        "endLine": 305,
+        "endChar": 59
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15205d3_1f2ff204",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T21:24:26Z",
+      "side": 1,
+      "message": "```suggestion\n    public void setAllowedGroup(String allowedGroup) {\n```",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 32
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7558fc_a786fa2f",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T21:24:26Z",
+      "side": 1,
+      "message": "```suggestion\n        if (allowedGroup \u003d\u003d null || allowedGroup.isEmpty()) {\n```",
+      "range": {
+        "startLine": 375,
+        "startChar": 12,
+        "endLine": 375,
+        "endChar": 33
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c925ac8_726751f4",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T21:24:26Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 9
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2290c296_64d92655",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T21:24:26Z",
+      "side": 1,
+      "message": "```suggestion\n            if (allowed.equalsIgnoreCase(authority.getAuthority())) {\n```",
+      "range": {
+        "startLine": 389,
+        "startChar": 16,
+        "endLine": 389,
+        "endChar": 32
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e972fb_36d81dc0",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T21:24:26Z",
+      "side": 1,
+      "message": "We should also invalidate the session.",
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
