@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b8ebcf7_08fb26f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-02T23:02:32Z",
+      "side": 1,
+      "message": "The two commits should have been squashed when moved here.",
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14ce708c_8c108a37",
         "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
         "patchSetId": 2
