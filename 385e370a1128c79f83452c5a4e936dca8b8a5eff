@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3597157_45a08e35",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-03T21:03:58Z",
+      "side": 1,
+      "message": "\u003e As above, we could, in the future, decide to have multiple groups, i.e. `maintainers` and `trustedContributors`\n\nThere is no plan to have `trustedContributors`: those aren\u0027t Gerrit groups but GitHub Teams.",
+      "parentUuid": "b31e8544_19e5e75e",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 32
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d7558fc_a786fa2f",
         "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
         "patchSetId": 2
