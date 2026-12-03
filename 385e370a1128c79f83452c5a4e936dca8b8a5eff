@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b31e8544_19e5e75e",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-03T09:53:27Z",
+      "side": 1,
+      "message": "As above, we could, in the future, decide to have multiple groups, i.e. `maintainers` and `trustedContributors`",
+      "parentUuid": "f15205d3_1f2ff204",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 32
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d7558fc_a786fa2f",
         "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
         "patchSetId": 2
@@ -147,6 +171,30 @@
       "writtenOn": "2026-12-02T21:24:26Z",
       "side": 1,
       "message": "Not needed.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 9
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0691eccb_4b859552",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-03T09:53:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c925ac8_726751f4",
       "range": {
         "startLine": 378,
         "startChar": 0,
