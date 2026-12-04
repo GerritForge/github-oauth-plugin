@@ -16,6 +16,24 @@
       "message": "We should also invalidate the session.",
       "revId": "f2606e1903363e5ab7b41f03b716cccba124bfbf",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23b6a3c_061a5cc2",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T20:47:36Z",
+      "side": 1,
+      "message": "We already are on L456?",
+      "parentUuid": "36b7fb85_9fc7ec4f",
+      "revId": "f2606e1903363e5ab7b41f03b716cccba124bfbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
