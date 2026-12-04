@@ -154,6 +154,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22f8f38_fa9d8b9f",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ce708c_8c108a37",
+      "range": {
+        "startLine": 305,
+        "startChar": 46,
+        "endLine": 305,
+        "endChar": 59
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f15205d3_1f2ff204",
@@ -272,6 +296,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc09179e_9964e010",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7558fc_a786fa2f",
+      "range": {
+        "startLine": 375,
+        "startChar": 12,
+        "endLine": 375,
+        "endChar": 33
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c925ac8_726751f4",
@@ -342,6 +390,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9048dbd7_fb1d2e5d",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2290c296_64d92655",
+      "range": {
+        "startLine": 389,
+        "startChar": 16,
+        "endLine": 389,
+        "endChar": 32
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e972fb_36d81dc0",
@@ -355,6 +427,24 @@
       "writtenOn": "2026-12-02T21:24:26Z",
       "side": 1,
       "message": "We should also invalidate the session.",
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e2e995_cd0f248a",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e972fb_36d81dc0",
       "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
