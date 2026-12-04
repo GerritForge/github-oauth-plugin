@@ -72,6 +72,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a257cc_ae96466d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:07:38Z",
+      "side": 1,
+      "message": "Looks to me like we already need it.\nAnyway, can always revert back to this I guess.",
+      "parentUuid": "c9c0ddf5_35d7dceb",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8ebcf7_08fb26f9",
@@ -85,6 +109,24 @@
       "writtenOn": "2026-12-02T23:02:32Z",
       "side": 1,
       "message": "The two commits should have been squashed when moved here.",
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca23c60f_bb624a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8ebcf7_08fb26f9",
       "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
@@ -173,6 +215,30 @@
       "side": 1,
       "message": "\u003e As above, we could, in the future, decide to have multiple groups, i.e. `maintainers` and `trustedContributors`\n\nThere is no plan to have `trustedContributors`: those aren\u0027t Gerrit groups but GitHub Teams.",
       "parentUuid": "b31e8544_19e5e75e",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 32
+      },
+      "revId": "385e370a1128c79f83452c5a4e936dca8b8a5eff",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29b35bf_b1f0c504",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T14:07:38Z",
+      "side": 1,
+      "message": "Sure, you could create a GitHub team to track that.\nWe had discussed allowing trustedContributors too, anyway, as you say, we can always implement it if we need it.",
+      "parentUuid": "c3597157_45a08e35",
       "range": {
         "startLine": 357,
         "startChar": 16,
