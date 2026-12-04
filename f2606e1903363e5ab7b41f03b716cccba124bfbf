@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819812d9_b5bd8f9c",
+        "filename": "src/main/java/org/jenkinsci/plugins/GithubSecurityRealm.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-04T20:53:24Z",
+      "side": 1,
+      "message": "```suggestion\n                // avoid session fixation, and drop any previous login\n```",
+      "range": {
+        "startLine": 455,
+        "startChar": 70,
+        "endLine": 455,
+        "endChar": 89
+      },
+      "revId": "f2606e1903363e5ab7b41f03b716cccba124bfbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b7fb85_9fc7ec4f",
